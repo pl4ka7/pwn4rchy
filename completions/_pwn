@@ -1,0 +1,49 @@
+#compdef pwn
+
+local -a choices
+if (( CURRENT == 2 )); then
+  choices=(tools binaries menu-sync skills profiles selections upgrade install update doctor launch launch-extra ai mcp artex sample lab file-server listener proxy-ca honeypot remote services system-service theme boot login rollback)
+else
+  case "$words[2]" in
+    tools) choices=(--catalog --json) ;;
+    binaries) if (( CURRENT == 3 )); then choices=("${(@f)$(pwn completion-ids)}"); else choices=(--json); fi ;;
+    menu-sync) choices=(--dry-run) ;;
+    skills) choices=(--json) ;;
+    profiles) choices=(--json) ;;
+    selections) choices=(--json) ;;
+    upgrade) if [[ "$words[CURRENT-1]" == --source ]]; then _files -/; return; elif [[ "$words[CURRENT-1]" == --archive || "$words[CURRENT-1]" == --signature || "$words[CURRENT-1]" == --keyring ]]; then _files; return; else choices=(--source --archive --signature --keyring --fingerprint --dry-run); fi ;;
+    install) choices=(all "${(@f)$(pwn completion-ids)}" --dry-run) ;;
+    launch)
+      if (( CURRENT == 3 )); then
+        choices=("${(@f)$(pwn tools --json | jq -r '.[] | select(.status == "ready") | .id')}")
+      else
+        _files
+        return
+      fi ;;
+    launch-extra) if (( CURRENT == 3 )); then choices=(nmap aircrack radare2 sleuthkit binwalk volatility masscan sqlmap nikto metasploit impacket hydra kismet foremost gobuster ghidra wireshark); else _files; return; fi ;;
+    update) choices=(--apply) ;;
+    ai) if (( CURRENT == 3 )); then choices=(status install cuda start stop logs list pull run models-dir)
+        elif [[ "$words[3]" == models-dir ]]; then _files -/; return; fi ;;
+    mcp) (( CURRENT == 3 )) && choices=(list add remove run) ;;
+    artex) if (( CURRENT == 3 )); then choices=(install status start stop logs open backup)
+           elif [[ "$words[3]" == backup ]]; then _files; return; fi ;;
+    sample) if (( CURRENT == 3 )); then choices=(inspect demo); else _files; return; fi ;;
+    lab) (( CURRENT == 3 )) && choices=(status start stop open logs serve) ;;
+    file-server) if [[ "$PREFIX" == -* ]]; then choices=(--bind --port); else _files -/; return; fi ;;
+    listener) choices=(--bind) ;;
+    proxy-ca) _files; return ;;
+    honeypot) (( CURRENT == 3 )) && choices=(init config check start stop status logs) ;;
+    remote) (( CURRENT == 3 )) && choices=(status install start stop) ;;
+    services)
+      if (( CURRENT == 3 )); then choices=(status start stop); else choices=(lab ollama honeypot desktop); fi ;;
+    system-service) if (( CURRENT == 3 )); then choices=(status start stop restart); else choices=(ssh postgresql apache nginx); fi ;;
+    theme)
+      if (( CURRENT == 3 )); then choices=(current list set)
+      elif [[ "$words[3]" == set ]]; then choices=("${(@f)$(omarchy theme list)}"); fi ;;
+    boot)
+      if (( CURRENT == 3 )); then choices=(check apply rollback)
+      elif [[ "$words[3]" == apply ]]; then choices=(--confirm); fi ;;
+    login) (( CURRENT == 3 )) && choices=(check apply rollback) ;;
+  esac
+fi
+compadd -a choices

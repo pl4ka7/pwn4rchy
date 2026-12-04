@@ -1,0 +1,3 @@
+#!/bin/sh
+printf '%s\n' "${PWN_FIXTURE:-missing}" > "${XDG_RUNTIME_DIR:?}/pwn-fixture-gui.marker"
+exec foot --title=PwnFixture sh -c 'printf "Pwn4rchy GUI fixture\n"; sleep 45'

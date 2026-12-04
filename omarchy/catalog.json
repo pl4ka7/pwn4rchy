@@ -1,0 +1,693 @@
+{
+  "categories": {
+    "recon": "Reconnaissance & OSINT",
+    "network": "Network Security",
+    "web": "Web Application Security",
+    "vulnerability": "Vulnerability Research",
+    "exploit-development": "Exploit Development",
+    "reverse": "Reverse Engineering",
+    "fuzzing": "Fuzzing",
+    "forensics": "Malware Analysis & Forensics",
+    "identity": "Active Directory & Identity",
+    "wireless": "Wireless Security",
+    "crypto": "Cryptography & Password Auditing",
+    "cloud": "Cloud & Container Security",
+    "ai": "AI Security & MCP",
+    "privacy": "Privacy & Anonymity",
+    "training": "CTF, Labs & Diagnostics",
+    "stealth": "Privacy & Stealth"
+  },
+  "profiles": {
+    "profile-network": {
+      "label": "Network",
+      "description": "Network inspection and capture analysis",
+      "tools": ["interfaces", "sockets", "wireshark", "tshark", "tcpdump", "nmap", "scapy"]
+    },
+    "profile-web": {
+      "label": "Web",
+      "description": "Web security and local source review",
+      "tools": ["headers", "bandit", "zap", "sqlmap", "nikto", "gobuster"]
+    },
+    "profile-forensics": {
+      "label": "Forensics",
+      "description": "Local file and evidence analysis",
+      "tools": ["file", "yara", "binwalk", "volatility", "foremost", "exiftool", "sleuthkit", "hexyl", "ghex", "sha256"]
+    },
+    "profile-reverse": {
+      "label": "Reverse",
+      "description": "Binary analysis and debugging",
+      "tools": ["checksec", "elf", "ghidra", "cutter", "gdb", "radare2", "strace", "ltrace", "upx"]
+    },
+    "profile-defensive": {
+      "label": "Defensive",
+      "description": "Local audit and report triage",
+      "tools": ["lynis", "sarif", "bandit", "trivy", "yara"]
+    },
+    "profile-wireless": {
+      "label": "Wireless",
+      "description": "Wireless inspection tools; suitable hardware is not assumed",
+      "tools": ["iw", "wavemon", "aircrack", "kismet"]
+    },
+    "profile-identity": {
+      "label": "Identity",
+      "description": "Local identity and directory analysis",
+      "tools": ["identity-local", "kerberos", "impacket"]
+    },
+    "profile-cloud": {
+      "label": "Cloud",
+      "description": "Local container and configuration inspection",
+      "tools": ["trivy", "podman", "kubectl"]
+    },
+    "profile-exploit": {
+      "label": "Exploit dev",
+      "description": "Local binary development and debugging tools",
+      "tools": ["gcc", "clang", "nasm", "gdb", "pwndbg", "pwntools", "ropgadget", "checksec"]
+    },
+    "profile-fuzzing": {
+      "label": "Fuzzing",
+      "description": "Local fuzzing compilers and AFL++",
+      "tools": ["afl", "libfuzzer"]
+    },
+    "profile-crypto": {
+      "label": "Crypto",
+      "description": "Cryptography and password auditing tools",
+      "tools": ["keepassxc", "password-quality", "sha256", "gnupg", "hashcat", "john", "hydra"]
+    }
+  },
+  "tools": {
+    "dns": {
+      "category": "recon",
+      "label": "Look up public DNS records",
+      "package": "extra/bind",
+      "command": "dig",
+      "handler": "dns"
+    },
+    "interfaces": {
+      "category": "network",
+      "label": "Network interfaces",
+      "package": "core/iproute2",
+      "command": "ip",
+      "args": [
+        "-brief",
+        "address",
+        "show"
+      ]
+    },
+    "sockets": {
+      "category": "network",
+      "label": "Local listening sockets",
+      "package": "core/iproute2",
+      "command": "ss",
+      "args": [
+        "-lntu"
+      ]
+    },
+    "wireshark": {
+      "category": "network",
+      "label": "Wireshark",
+      "package": "extra/wireshark-qt",
+      "command": "wireshark",
+      "gui": true
+    },
+    "pcap": {
+      "category": "network",
+      "label": "Open a saved packet capture",
+      "package": "extra/wireshark-qt",
+      "command": "wireshark",
+      "handler": "pcap"
+    },
+    "tshark": {
+      "category": "network",
+      "label": "Summarize a saved capture",
+      "package": "extra/wireshark-cli",
+      "command": "tshark",
+      "handler": "tshark"
+    },
+    "tcpdump": {
+      "category": "network",
+      "label": "Read a saved capture with tcpdump",
+      "package": "extra/tcpdump",
+      "command": "tcpdump",
+      "handler": "tcpdump"
+    },
+    "bandit": {
+      "category": "web",
+      "label": "Review a local Python source file",
+      "package": "extra/bandit",
+      "command": "bandit",
+      "handler": "bandit"
+    },
+    "headers": {
+      "category": "web",
+      "label": "Inspect local lab HTTP headers",
+      "package": "core/curl",
+      "command": "curl",
+      "handler": "headers"
+    },
+    "sarif": {
+      "category": "vulnerability",
+      "label": "Summarize a local SARIF report",
+      "package": "extra/jq",
+      "command": "jq",
+      "handler": "sarif"
+    },
+    "lynis": {
+      "category": "vulnerability",
+      "label": "Audit this workstation with Lynis",
+      "package": "extra/lynis",
+      "command": "lynis",
+      "args": [
+        "audit",
+        "system",
+        "--no-colors"
+      ]
+    },
+    "checksec": {
+      "category": "exploit-development",
+      "label": "Inspect ELF hardening with checksec",
+      "package": "extra/checksec",
+      "command": "checksec",
+      "handler": "checksec"
+    },
+    "elf": {
+      "category": "exploit-development",
+      "label": "Inspect ELF headers and segments",
+      "package": "core/binutils",
+      "command": "readelf",
+      "handler": "elf"
+    },
+    "ghidra": {
+      "category": "reverse",
+      "label": "Ghidra",
+      "package": "extra/ghidra",
+      "command": "ghidra",
+      "gui": true
+    },
+    "cutter": {
+      "category": "reverse",
+      "label": "Cutter",
+      "package": "extra/rz-cutter",
+      "command": "cutter",
+      "gui": true
+    },
+    "gdb": {
+      "category": "reverse",
+      "label": "Inspect a local binary with GDB",
+      "package": "extra/gdb",
+      "command": "gdb",
+      "handler": "gdb"
+    },
+    "file": {
+      "category": "forensics",
+      "label": "Identify a local file",
+      "package": "core/file",
+      "command": "file",
+      "handler": "file"
+    },
+    "yara": {
+      "category": "forensics",
+      "label": "Scan a local file with YARA rules",
+      "package": "extra/yara",
+      "command": "yara",
+      "handler": "yara"
+    },
+    "binwalk": {
+      "category": "forensics",
+      "label": "Identify signatures in a local file",
+      "package": "extra/binwalk",
+      "command": "binwalk",
+      "handler": "binwalk"
+    },
+    "volatility": {
+      "category": "forensics",
+      "label": "Inspect Windows memory image metadata",
+      "package": "extra/volatility3",
+      "command": "vol",
+      "handler": "volatility"
+    },
+    "identity-local": {
+      "category": "identity",
+      "label": "Current user and groups",
+      "package": "core/coreutils",
+      "command": "id",
+      "args": []
+    },
+    "kerberos": {
+      "category": "identity",
+      "label": "Show current Kerberos tickets",
+      "package": "core/krb5",
+      "command": "klist",
+      "args": []
+    },
+    "iw": {
+      "category": "wireless",
+      "label": "Wireless interfaces",
+      "package": "core/iw",
+      "command": "iw",
+      "args": [
+        "dev"
+      ]
+    },
+    "wavemon": {
+      "category": "wireless",
+      "label": "Wireless link monitor",
+      "package": "extra/wavemon",
+      "command": "wavemon",
+      "handler": "wavemon",
+      "args": []
+    },
+    "keepassxc": {
+      "category": "crypto",
+      "label": "KeePassXC",
+      "package": "extra/keepassxc",
+      "command": "keepassxc",
+      "gui": true
+    },
+    "password-quality": {
+      "category": "crypto",
+      "label": "Evaluate a passphrase locally",
+      "package": "extra/libpwquality",
+      "command": "pwscore",
+      "handler": "password-quality"
+    },
+    "sha256": {
+      "category": "crypto",
+      "label": "Calculate a file SHA-256 digest",
+      "package": "core/openssl",
+      "command": "openssl",
+      "handler": "sha256"
+    },
+    "trivy": {
+      "category": "cloud",
+      "label": "Review a local infrastructure or repository directory",
+      "package": "extra/trivy",
+      "command": "trivy",
+      "handler": "trivy"
+    },
+    "podman": {
+      "category": "cloud",
+      "label": "List local Podman images",
+      "package": "extra/podman",
+      "command": "podman",
+      "args": [
+        "images"
+      ]
+    },
+    "kubectl": {
+      "category": "cloud",
+      "label": "Show Kubernetes context names",
+      "package": "extra/kubectl",
+      "command": "kubectl",
+      "args": [
+        "config",
+        "get-contexts",
+        "-o",
+        "name"
+      ]
+    },
+    "ollama": {
+      "category": "ai",
+      "label": "Ollama local models",
+      "package": "extra/ollama",
+      "command": "ollama",
+      "handler": "ollama"
+    },
+    "ollama-cuda": {
+      "category": "ai",
+      "label": "Ollama CUDA acceleration",
+      "package": "extra/ollama-cuda",
+      "command": "ollama",
+      "manual": true
+    },
+    "mcp": {
+      "category": "ai",
+      "label": "Show local MCP SDK version",
+      "package": "extra/python-mcp",
+      "command": "python3",
+      "args": [
+        "-c",
+        "from importlib.metadata import version; print(version('mcp'))"
+      ]
+    },
+    "tor-browser": {
+      "category": "privacy",
+      "label": "Tor Browser Launcher",
+      "package": "extra/torbrowser-launcher",
+      "command": "torbrowser-launcher",
+      "gui": true
+    },
+    "processes": {
+      "category": "training",
+      "label": "System monitor",
+      "package": "extra/btop",
+      "command": "btop",
+      "args": []
+    },
+    "journal": {
+      "category": "training",
+      "label": "Recent system warnings",
+      "package": "core/systemd",
+      "command": "journalctl",
+      "args": [
+        "-b",
+        "-p",
+        "warning",
+        "-n",
+        "50",
+        "--no-pager"
+      ]
+    },
+    "gcc": {
+      "category": "exploit-development",
+      "label": "GCC compiler",
+      "package": "core/gcc",
+      "command": "gcc",
+      "interactive_args": true
+    },
+    "clang": {
+      "category": "exploit-development",
+      "label": "Clang compiler",
+      "package": "extra/clang",
+      "command": "clang",
+      "interactive_args": true
+    },
+    "nasm": {
+      "category": "exploit-development",
+      "label": "NASM assembler",
+      "package": "extra/nasm",
+      "command": "nasm",
+      "interactive_args": true
+    },
+    "afl": {
+      "category": "fuzzing",
+      "label": "AFL++ fuzzer",
+      "package": "extra/afl++",
+      "command": "afl-fuzz",
+      "interactive_args": true
+    },
+    "radare2": {
+      "category": "reverse",
+      "label": "radare2 binary analysis",
+      "package": "extra/radare2",
+      "command": "r2",
+      "interactive_args": true
+    },
+    "zap": {
+      "category": "web",
+      "label": "OWASP ZAP",
+      "package": "extra/zaproxy",
+      "command": "zaproxy",
+      "gui": true
+    },
+    "nmap": {
+      "category": "network",
+      "label": "Nmap",
+      "package": "extra/nmap",
+      "command": "nmap",
+      "interactive_args": true
+    },
+    "ncat": {
+      "category": "network",
+      "label": "Ncat",
+      "package": "extra/nmap",
+      "command": "ncat",
+      "interactive_args": true
+    },
+    "nping": {
+      "category": "network",
+      "label": "Nping",
+      "package": "extra/nmap",
+      "command": "nping",
+      "interactive_args": true
+    },
+    "masscan": {
+      "category": "network",
+      "label": "Masscan",
+      "package": "extra/masscan",
+      "command": "masscan",
+      "interactive_args": true
+    },
+    "sqlmap": {
+      "category": "web",
+      "label": "sqlmap",
+      "package": "extra/sqlmap",
+      "command": "sqlmap",
+      "interactive_args": true
+    },
+    "nikto": {
+      "category": "web",
+      "label": "Nikto",
+      "package": "extra/nikto",
+      "requires_packages": ["extra/perl-xml-writer"],
+      "command": "nikto",
+      "interactive_args": true
+    },
+    "metasploit": {
+      "category": "vulnerability",
+      "label": "Metasploit Framework",
+      "package": "extra/metasploit",
+      "command": "msfconsole",
+      "interactive_args": true
+    },
+    "pwndbg": {
+      "category": "exploit-development",
+      "label": "pwndbg",
+      "package": "extra/pwndbg",
+      "command": "pwndbg",
+      "interactive_args": true
+    },
+    "pwntools": {
+      "category": "exploit-development",
+      "label": "pwntools CLI",
+      "package": "extra/python-pwntools",
+      "command": "/usr/bin/pwn",
+      "interactive_args": true
+    },
+    "ropgadget": {
+      "category": "exploit-development",
+      "label": "ROPgadget",
+      "package": "extra/ropgadget",
+      "command": "ROPgadget",
+      "interactive_args": true
+    },
+    "impacket": {
+      "category": "identity",
+      "label": "Impacket getArch",
+      "package": "extra/impacket",
+      "command": "getArch.py",
+      "interactive_args": true
+    },
+    "hashcat": {
+      "category": "crypto",
+      "label": "Hashcat",
+      "package": "extra/hashcat",
+      "command": "hashcat",
+      "interactive_args": true
+    },
+    "john": {
+      "category": "crypto",
+      "label": "John the Ripper",
+      "package": "extra/john",
+      "command": "john",
+      "interactive_args": true
+    },
+    "hydra": {
+      "category": "crypto",
+      "label": "Hydra",
+      "package": "extra/hydra",
+      "command": "hydra",
+      "interactive_args": true
+    },
+    "aircrack": {
+      "category": "wireless",
+      "label": "Aircrack-ng",
+      "package": "extra/aircrack-ng",
+      "command": "aircrack-ng",
+      "interactive_args": true
+    },
+    "kismet": {
+      "category": "wireless",
+      "label": "Kismet",
+      "package": "extra/kismet",
+      "command": "kismet",
+      "interactive_args": true
+    },
+    "foremost": {
+      "category": "forensics",
+      "label": "Foremost",
+      "package": "extra/foremost",
+      "command": "foremost",
+      "interactive_args": true
+    },
+    "gnupg": {
+      "category": "crypto",
+      "label": "GnuPG",
+      "package": "core/gnupg",
+      "command": "gpg",
+      "interactive_args": true
+    },
+    "stealth-browser": {
+      "category": "stealth",
+      "label": "Tor Browser",
+      "package": "extra/torbrowser-launcher",
+      "command": "torbrowser-launcher",
+      "gui": true
+    },
+    "torsocks": {
+      "category": "stealth",
+      "label": "Run a command through torsocks",
+      "package": "extra/torsocks",
+      "command": "torsocks",
+      "interactive_args": true
+    },
+    "electrum": {
+      "category": "stealth",
+      "label": "Electrum Bitcoin wallet",
+      "package": "extra/electrum",
+      "command": "electrum",
+      "gui": true
+    },
+    "libfuzzer": {
+      "category": "fuzzing",
+      "label": "LLVM libFuzzer compiler",
+      "package": "extra/clang",
+      "command": "clang++",
+      "interactive_args": true,
+      "prefix_args": [
+        "-fsanitize=fuzzer"
+      ]
+    },
+    "gobuster": {
+      "category": "web",
+      "label": "Gobuster",
+      "package": "extra/gobuster",
+      "command": "gobuster",
+      "interactive_args": true
+    },
+    "rustscan": {
+      "category": "network",
+      "label": "RustScan",
+      "package": "extra/rustscan",
+      "command": "rustscan",
+      "interactive_args": true
+    },
+    "exiftool": {
+      "category": "forensics",
+      "label": "ExifTool",
+      "package": "extra/perl-image-exiftool",
+      "command": "/usr/bin/vendor_perl/exiftool",
+      "interactive_args": true
+    },
+    "sleuthkit": {
+      "category": "forensics",
+      "label": "Sleuth Kit partition analysis",
+      "package": "extra/sleuthkit",
+      "command": "mmls",
+      "interactive_args": true
+    },
+    "scapy": {
+      "category": "network",
+      "label": "Scapy interactive shell",
+      "package": "extra/python-scapy",
+      "command": "python3",
+      "manual_page": "scapy",
+      "interactive_args": true,
+      "prefix_args": [
+        "-m",
+        "scapy"
+      ],
+      "aliases": [
+        "scapy"
+      ]
+    },
+    "strace": {
+      "category": "reverse",
+      "label": "strace (manual execution)",
+      "package": "extra/strace",
+      "command": "strace",
+      "interactive_args": true
+    },
+    "ltrace": {
+      "category": "reverse",
+      "label": "ltrace (manual execution)",
+      "package": "extra/ltrace",
+      "command": "ltrace",
+      "interactive_args": true
+    },
+    "hexyl": {
+      "category": "forensics",
+      "label": "hexyl hex viewer",
+      "package": "extra/hexyl",
+      "command": "hexyl",
+      "interactive_args": true
+    },
+    "ghex": {
+      "category": "forensics",
+      "label": "GHex editor",
+      "package": "extra/ghex",
+      "command": "ghex",
+      "gui": true
+    },
+    "upx": {
+      "category": "reverse",
+      "label": "UPX packer / unpacker",
+      "package": "extra/upx",
+      "command": "upx",
+      "interactive_args": true
+    },
+    "wayvnc": {
+      "category": "training",
+      "label": "Wayland remote desktop server",
+      "package": "extra/wayvnc",
+      "command": "wayvnc",
+      "manual": true
+    },
+    "tcpdump-live": {
+      "category": "network",
+      "label": "tcpdump (manual)",
+      "package": "extra/tcpdump",
+      "command": "tcpdump",
+      "interactive_args": true
+    },
+    "tshark-live": {
+      "category": "network",
+      "label": "TShark (manual)",
+      "package": "extra/wireshark-cli",
+      "command": "tshark",
+      "interactive_args": true
+    },
+    "openrgb": {
+      "category": "training",
+      "label": "OpenRGB lighting",
+      "package": "extra/openrgb",
+      "command": "openrgb",
+      "manual": true
+    },
+    "vibe": {
+      "category": "ai",
+      "label": "Mistral Vibe",
+      "package": "extra/uv",
+      "command": "vibe",
+      "args": [],
+      "manual": true,
+      "external": "vibe-uv"
+    },
+    "strix": {
+      "category": "ai",
+      "label": "Strix",
+      "package": "extra/python-pipx",
+      "command": "strix",
+      "manual": true,
+      "external": "strix-pipx",
+      "interactive_args": true
+    },
+    "artex": {
+      "category": "ai",
+      "label": "ARTEX",
+      "package": "extra/docker",
+      "command": "docker",
+      "manual": true,
+      "external": "artex-managed"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+# VM-only replacement package for testing graphical discovery.
+pkgname=aircrack-ng
+pkgver=999
+pkgrel=1
+pkgdesc='Synthetic Pwn4rchy GUI discovery fixture; not Aircrack-ng'
+arch=('any')
+license=('custom')
+source=()
+package() {
+  install -Dm755 "$startdir/pwn-fixture-gui" "$pkgdir/usr/bin/pwn-fixture-gui"
+  install -Dm644 "$startdir/pwn-fixture-gui.desktop" "$pkgdir/usr/share/applications/pwn-fixture-gui.desktop"
+}

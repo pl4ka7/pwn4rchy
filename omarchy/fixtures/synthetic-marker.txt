@@ -1,0 +1,2 @@
+PWN4RCHY_SYNTHETIC_ANALYSIS_SAMPLE
+This harmless text is a test fixture for a local YARA rule.

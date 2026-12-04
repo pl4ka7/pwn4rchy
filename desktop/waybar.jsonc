@@ -1,0 +1,7 @@
+{
+  "custom/pwn4rchy": {
+    "format": "PWN4RCHY",
+    "tooltip-format": "Open the Pwn4rchy tools menu",
+    "on-click": "omarchy menu toggle pwn4rchy"
+  }
+}

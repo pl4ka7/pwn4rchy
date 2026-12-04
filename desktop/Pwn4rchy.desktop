@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Pwn4rchy
+Comment=Open Pwn4rchy tools and workstation controls
+Exec=omarchy menu summon pwn4rchy
+Icon=security-high
+Terminal=false
+Categories=System;Security;
+Keywords=security;forensics;analysis;lab;

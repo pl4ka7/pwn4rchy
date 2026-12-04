@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "pwn4rchy.menu",
+  "name": "Pwn4rchy",
+  "version": "1.0.0",
+  "description": "Opens the native Pwn4rchy menu",
+  "kinds": ["bar-widget"],
+  "entryPoints": {"barWidget": "BarWidget.qml"},
+  "barWidget": {
+    "displayName": "Pwn4rchy menu",
+    "category": "Compositor",
+    "defaultSection": "left",
+    "allowMultiple": false
+  }
+}

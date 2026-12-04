@@ -1,0 +1,9 @@
+[Unit]
+Description=Pwn4rchy loopback HTTP training lab
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/pwn lab serve
+Restart=no
+NoNewPrivileges=true
+UMask=0077

@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+pick_file() {
+  local selected
+  selected=$(gum file "$HOME" --header "$1") || exit 0
+  [[ -f $selected && -r $selected ]] || exit 0
+  realpath -- "$selected"
+}
+
+sarif_summary() {
+  jq -er '
+    def cell: tostring | gsub("[[:cntrl:]]"; " ");
+    if (.runs | type) != "array" then error("Il file non contiene una lista di run SARIF")
+    elif (.runs | length) == 0 then "Nessuna esecuzione nel report"
+    else .runs[] | .tool.driver.name as $tool | (.results // []) as $results |
+      "\($tool // "Scanner" | cell) — \($results | length) risultati",
+      ( $results[] | "\(.level // "non specificato" | cell)  \(.ruleId // "—" | cell)  \(.locations[0].physicalLocation.artifactLocation.uri // "—" | cell):\(.locations[0].physicalLocation.region.startLine // "—" | cell)  \(.message.text // .message.markdown // "" | cell)" )
+    end
+  ' -- "$1"
+}
+
+case "${1:-}" in
+  sarif-summary)
+    [[ $# -eq 2 ]] || exit 2
+    sarif_summary "$2"
+    ;;
+  sarif)
+    report=$(pick_file "Scegli un report SARIF")
+    sarif_summary "$report" 2>&1 | less -F
+    ;;
+  pcap)
+    command -v wireshark >/dev/null
+    capture=$(pick_file "Scegli una cattura PCAP, PCAPNG o CAP")
+    case "${capture,,}" in
+      *.pcap|*.pcapng|*.cap) exec wireshark -r "$capture" ;;
+      *) printf 'Estensione cattura non riconosciuta.\n' | less -F ;;
+    esac
+    ;;
+  yara)
+    command -v yara >/dev/null
+    rules=$(pick_file "Scegli un file di regole YARA testuali")
+    sample=$(pick_file "Scegli il file da analizzare")
+    { printf 'Analisi YARA — %s\n\n' "${sample##*/}"; yara "$rules" "$sample"; } 2>&1 | less -F
+    ;;
+  *)
+    printf 'Uso: %s {sarif|pcap|yara|sarif-summary FILE}\n' "${0##*/}" >&2
+    exit 2
+    ;;
+esac

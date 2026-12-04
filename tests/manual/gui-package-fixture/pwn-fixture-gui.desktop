@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Pwn fixture GUI
+Exec=env PWN_FIXTURE=from-desktop /usr/bin/pwn-fixture-gui
+Terminal=false

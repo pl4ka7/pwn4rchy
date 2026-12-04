@@ -1,0 +1,11 @@
+[Plymouth Theme]
+Name=Pwn4rchy
+Description=Pwn4rchy animated splash screen.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/pwn4rchy
+ScriptFile=/usr/share/plymouth/themes/pwn4rchy/pwn4rchy.script
+ConsoleLogBackgroundColor=0x101014
+MonospaceFont=Cantarell 11
+Font=Cantarell 11

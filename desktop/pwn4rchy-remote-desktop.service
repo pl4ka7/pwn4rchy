@@ -1,0 +1,18 @@
+[Unit]
+Description=Pwn4rchy remote desktop over a private Unix socket
+After=graphical-session.target
+
+[Service]
+Type=simple
+Environment=XDG_RUNTIME_DIR=%t
+ExecStart=/usr/bin/wayvnc -C /dev/null -S %t/pwn4rchy-remote/control.sock unix:%t/pwn4rchy-remote/vnc.sock
+Restart=no
+RuntimeDirectory=pwn4rchy-remote
+RuntimeDirectoryMode=0700
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=%t
+ProtectHome=read-only
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+UMask=0077

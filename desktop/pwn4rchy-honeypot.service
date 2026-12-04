@@ -1,0 +1,15 @@
+[Unit]
+Description=Pwn4rchy configurable HTTP honeypot
+
+[Service]
+Type=notify
+NotifyAccess=main
+TimeoutStartSec=10
+ExecStart=%h/.local/bin/pwn honeypot serve
+Restart=no
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+RestrictAddressFamilies=AF_UNIX AF_INET
+UMask=0077

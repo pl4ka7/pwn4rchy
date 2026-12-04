@@ -1,0 +1,42 @@
+#!/bin/bash
+# Adapt only Omarchy's Pwn4rchy screensaver invocation; all other ttfx calls
+# continue unchanged. exec keeps the native process name and exit handling.
+adapter_dir=${BASH_SOURCE[0]%/*}
+native_path=
+IFS=: read -r -a path_entries <<< "$PATH"
+for entry in "${path_entries[@]}"; do
+  [[ $entry == "$adapter_dir" ]] && continue
+  native_path+="${native_path:+:}$entry"
+done
+native=$(PATH="$native_path" type -P ttfx) || { echo 'ttfx not found' >&2; exit 127; }
+theme=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null)
+input=false
+random=false
+args=()
+while (($#)); do
+  case "$1" in
+    -i|--input-file)
+      args+=("$1")
+      shift
+      if (($#)); then
+        [[ $1 == "$HOME/.config/omarchy/branding/screensaver.txt" ]] && input=true
+        args+=("$1")
+      fi
+      ;;
+    --random-effect) random=true; args+=("$1") ;;
+    *) args+=("$1") ;;
+  esac
+  shift
+done
+
+if [[ $theme == pwn4rchy && $input == true && $random == true ]]; then
+  filtered=()
+  for arg in "${args[@]}"; do
+    [[ $arg == --random-effect ]] || filtered+=("$arg")
+  done
+  effects=(wipe randomsequence slide slice expand)
+  effect=${effects[RANDOM % ${#effects[@]}]}
+  printf '\033]11;rgb:10/10/14\007'
+  exec "$native" "${filtered[@]}" --terminal-background-color 101014 "$effect" --final-gradient-stops FF3B5C E8E3DA
+fi
+exec "$native" "${args[@]}"
