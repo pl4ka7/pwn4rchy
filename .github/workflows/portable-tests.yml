@@ -37,3 +37,8 @@ jobs:
           test_distribution.DistributionTests.test_release_builder_requires_metadata_and_never_overwrites
           test_distribution.DistributionTests.test_package_validates_release_and_preserves_previous_output_on_error
           test_distribution.DistributionTests.test_package_rejects_missing_required_inputs
+
+      - name: Test desktop theme and screensaver with local fixtures
+        env:
+          PYTHONPATH: tests
+        run: python3 -B -m unittest -v test_theme_contrast test_screensaver_palette
