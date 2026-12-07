@@ -1,5 +1,7 @@
 # Pwn4rchy
 
+[![Static syntax checks](https://github.com/pl4ka7/pwn4rchy/actions/workflows/syntax.yml/badge.svg?branch=main&event=push)](https://github.com/pl4ka7/pwn4rchy/actions/workflows/syntax.yml?query=branch%3Amain)
+
 [![Repository data checks](https://github.com/pl4ka7/pwn4rchy/actions/workflows/repository-data.yml/badge.svg?branch=main&event=push)](https://github.com/pl4ka7/pwn4rchy/actions/workflows/repository-data.yml?query=branch%3Amain)
 
 **A security workstation overlay for Omarchy**, built for red teaming, vulnerability research, reverse engineering and malware analysis. Pwn4rchy brings a native desktop theme, tool catalog, selectable profiles and maintenance commands to an existing Omarchy installation.
