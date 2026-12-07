@@ -43,3 +43,16 @@ jobs:
                       count += 1
           print(f"Parsed {count} Python files.")
           PY
+
+      - name: Parse tracked Bash scripts and manual VM fixtures
+        shell: bash
+        run: |
+          git ls-files -z -- 'omarchy/*.sh' 'scripts/*.sh' 'tests/manual/*.sh' | {
+            count=0
+            while IFS= read -r -d '' path; do
+              [[ -f "$path" && ! -L "$path" ]] || continue
+              bash -n -- "$path"
+              count=$((count + 1))
+            done
+            printf 'Parsed %s additional Bash files.\n' "$count"
+          }
