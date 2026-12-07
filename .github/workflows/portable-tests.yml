@@ -27,3 +27,13 @@ jobs:
 
       - name: Verify transaction and recovery invariants in temporary directories
         run: python3 -B -m unittest discover -s tests -p test_transaction.py -v
+
+      - name: Validate release archives using synthetic fixtures
+        env:
+          PYTHONPATH: tests
+        run: >-
+          python3 -B -m unittest -v
+          test_distribution.DistributionTests.test_release_builder_rejects_metadata_changed_after_preflight
+          test_distribution.DistributionTests.test_release_builder_requires_metadata_and_never_overwrites
+          test_distribution.DistributionTests.test_package_validates_release_and_preserves_previous_output_on_error
+          test_distribution.DistributionTests.test_package_rejects_missing_required_inputs
