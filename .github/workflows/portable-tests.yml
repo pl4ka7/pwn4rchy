@@ -42,3 +42,6 @@ jobs:
         env:
           PYTHONPATH: tests
         run: python3 -B -m unittest -v test_theme_contrast test_screensaver_palette
+
+      - name: Check release manifest and bounded archive snapshots
+        run: python3 -B -m unittest discover -s tests -p test_release_snapshot.py -v
