@@ -1,0 +1,29 @@
+name: Portable unit tests
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  portable-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        env:
+          GIT_DEFAULT_HASH: sha256
+        with:
+          ref: ${{ github.ref }}
+          persist-credentials: false
+
+      - name: Check branding assets
+        run: python3 -B -m unittest discover -s tests -p test_wordmark.py -v
+
+      - name: Verify transaction and recovery invariants in temporary directories
+        run: python3 -B -m unittest discover -s tests -p test_transaction.py -v
